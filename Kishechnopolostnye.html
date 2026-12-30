@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тип Кишечнополостные</title>
+<style>
+:root{--ink:#0B1F4B;--mute:#48598A;--blue:#1A56E8;--deep:#0B3BB3;--mid:#6A9DFF;--pale:#CFE0FF;--wash:#F1F6FF;--line:#C9D8F5;--ok:#0A7A4B;--bad:#B3261E}
+*{box-sizing:border-box;margin:0}
+html{font-size:clamp(17px,min(1.5vw,2.65vh),44px)}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.42;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mid);outline-offset:3px;border-radius:.3rem}
+.bar{display:flex;align-items:center;gap:.8rem;padding:.5rem 1.2rem;flex:none}
+.bar button{min-height:44px;padding:.3rem .9rem;border-radius:.6rem;font-weight:600;color:var(--blue)}
+.bar button:hover{background:var(--wash)}
+#sec{margin-left:auto;color:var(--mute);font-size:.85rem;text-align:right}
+#deck{flex:1;position:relative;min-height:0}
+.slide{position:absolute;inset:0;overflow:auto;padding:.6rem 1.4rem 1.2rem;display:flex;opacity:0;visibility:hidden;transform:translateX(2.5rem);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.slide.before{transform:translateX(-2.5rem)}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+.in{margin:auto;width:100%;max-width:60rem}
+h1{font-size:clamp(2.1rem,9vw,4.6rem);line-height:1.04;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(1.5rem,5.6vw,2.15rem);line-height:1.13;letter-spacing:-.02em;font-weight:720;margin-bottom:1.1rem;text-wrap:balance}
+h2:focus,h1:focus{outline:none}
+h3{font-size:1.12rem;margin-bottom:.35rem}
+p+p{margin-top:.6rem}
+.mute{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+.top{align-items:start}
+.fig{background:var(--wash);border-radius:1rem;padding:.6rem}
+svg{display:block;width:100%;height:auto;max-height:58vh;font-family:inherit}
+svg text{fill:var(--ink)}
+.go{background:var(--blue);color:#fff;font-weight:650;padding:.65rem 1.3rem;border-radius:.7rem;min-height:44px;margin-top:1rem}
+.go:hover{background:var(--deep)}
+.term{display:inline;font-weight:650;color:var(--deep);border-bottom:2px dotted var(--mid);padding:0;line-height:1.2}
+#tip{position:fixed;z-index:9;max-width:min(20rem,88vw);background:var(--ink);color:#fff;padding:.65rem .9rem;border-radius:.6rem;font-size:.92rem;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+#tip.on{opacity:1;visibility:visible}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}
+.card{border:1.5px solid var(--line);border-radius:.8rem;overflow:hidden;background:#fff}
+.card.open{border-color:var(--blue)}
+.card>button{width:100%;min-height:48px;padding:.6rem .9rem;font-weight:650;display:flex;align-items:center;gap:.7rem}
+.card>button:hover{background:var(--wash)}
+.card>button::after{content:"+";margin-left:auto;color:var(--blue);font-size:1.4rem;line-height:1;font-weight:400;transition:transform .2s}
+.card.open>button::after{transform:rotate(45deg)}
+.card .b{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .25s,visibility .25s}
+.card.open .b{grid-template-rows:1fr;visibility:visible}
+.card .b>div{overflow:hidden}
+.card .b p{padding:0 .9rem .8rem;margin:0}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem 2rem}.toc div+div{margin-top:1.1rem}
+.toc h3{color:var(--blue);border-bottom:2px solid var(--pale);padding-bottom:.25rem}
+.toc button{display:flex;gap:.8rem;width:100%;min-height:44px;align-items:center;padding:.2rem .4rem;border-radius:.4rem}
+.toc button:hover{background:var(--wash)}
+.toc i{font-style:normal;color:var(--mute);min-width:1.6em;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.seg button,.list button{border:1.5px solid var(--line);border-radius:.6rem;padding:.4rem .9rem;min-height:44px;font-weight:600}
+.seg button:hover,.list button:hover{border-color:var(--blue)}
+.seg button:disabled{opacity:.4;cursor:default}
+.seg .on,.list .on{background:var(--blue);border-color:var(--blue);color:#fff}
+.list{display:grid;gap:.4rem}
+.list button{display:flex;align-items:center;gap:.6rem;line-height:1.2}
+.dot{width:1rem;height:1rem;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--mute);flex:none}
+.info{border-top:3px solid var(--blue);padding-top:.7rem;margin-top:.9rem;min-height:6.4rem}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--blue);color:#fff;border:0}
+thead th:first-child{border-radius:.6rem 0 0 0}thead th:last-child{border-radius:0 .6rem 0 0}
+tbody th{color:var(--mute);font-weight:600}
+.big{font-size:clamp(2.2rem,9vw,3.8rem);font-weight:750;line-height:1;letter-spacing:-.03em;color:var(--blue)}
+[hidden]{display:none!important}
+.lay{cursor:pointer;transition:opacity .25s}
+.dim .lay:not(.hl){opacity:.18}
+.cell{transition:opacity .25s;opacity:.2}.cell.hl{opacity:1}
+.mv{transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .4s;transform-box:fill-box}
+#thread{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .6s}
+.shot #thread{stroke-dashoffset:0;opacity:1}.fired{opacity:0;transition:opacity .3s}.shot .fired{opacity:1}.shot .rest{opacity:0}
+#coil{transition:opacity .3s}.shot #coil{opacity:0}
+.node{cursor:pointer}.node circle{fill:#fff;stroke:var(--mid);stroke-width:2;transition:.2s}
+.node.on circle{fill:var(--blue);stroke:var(--blue)}.node text{font-weight:650;pointer-events:none}.node.on text.n{fill:#fff}
+.g200{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:22rem}
+.g200 i{aspect-ratio:1;background:var(--pale);border-radius:2px}.g200 i:first-child{background:var(--deep)}
+.sum{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.6rem}
+.sum li{border-left:4px solid var(--blue);padding:.15rem 0 .15rem .8rem}
+.opt{display:block;width:100%;border:1.5px solid var(--line);border-radius:.7rem;padding:.65rem 1rem;min-height:48px;margin-bottom:.5rem}
+.opt:not(:disabled):hover{border-color:var(--blue);background:var(--wash)}
+.opt:disabled{cursor:default;color:inherit}
+.opt.ok{border-color:var(--ok);background:#E8F6EF;font-weight:650}.opt.no{border-color:var(--bad);background:#FCEDEC}
+.foot{display:flex;align-items:center;gap:1rem;padding:.5rem 1.2rem max(.6rem,env(safe-area-inset-bottom));flex:none}
+.foot button{min-width:3.4rem;min-height:48px;border-radius:.7rem;background:var(--blue);color:#fff;font-size:1.35rem;text-align:center;line-height:1}
+.foot button:hover{background:var(--deep)}.foot button:disabled{background:var(--pale);cursor:default}
+.track{flex:1;height:.4rem;background:var(--pale);border-radius:1rem;overflow:hidden}
+.track div{height:100%;background:var(--blue);transition:width .3s}
+#num{font-variant-numeric:tabular-nums;color:var(--mute);min-width:4em;text-align:center}
+.float{animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-10px)}}
+@media(max-width:760px){
+ .two,.toc,.sum{grid-template-columns:1fr}.two{gap:1rem}.cards{grid-template-columns:1fr}
+ .slide{padding:.3rem 1.1rem 1rem}.bar,.foot{padding-left:.8rem;padding-right:.8rem}
+ svg{max-height:34vh}.info{min-height:0}
+ .list.c{grid-template-columns:1fr 1fr}.list.c button{padding:.35rem .6rem;font-size:.92rem;overflow-wrap:anywhere}
+ table,thead,tbody{display:block}tr{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line);padding:.35rem 0}#t15 tr{grid-template-columns:repeat(3,1fr)}
+ th,td{border:0;padding:.1rem .45rem;font-size:.95rem;min-width:0}#t15 td,#t15 thead th{font-size:.86rem;padding:.1rem .3rem}
+ thead tr{background:var(--blue);border-radius:.6rem;border:0}thead th:first-child{display:none}tbody th{grid-column:1/-1;font-size:.85rem}
+ #fs{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><button id="toc">☰ Содержание</button><button id="fs">На весь экран</button><span id="sec"></span></header>
+<main id="deck"></main>
+<footer class="foot"><button id="prev" aria-label="Предыдущий слайд">←</button><div class="track" role="progressbar" aria-label="Прогресс" aria-valuemin="1"><div></div></div><span id="num"></span><button id="next" aria-label="Следующий слайд">→</button></footer>
+<div id="tip" role="tooltip"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const term=(w,t)=>`<button class="term" data-tip="${t}">${w}</button>`;
+const cards=a=>`<div class="cards">${a.map(([t,b])=>`<div class="card"><button aria-expanded="false">${t}</button><div class="b"><div><p>${b}</p></div></div></div>`).join('')}</div>`;
+const table=(h,rows,id='')=>`<table id="${id}"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const C={e:'#0B3BB3',m:'#CFE0FF',n:'#6A9DFF',i:'#0B1F4B'};
+
+/* рисунки */
+const hydra=(x=0,y=0,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${C.n}" stroke-linecap="round"><path stroke-width="8" d="M-12 -52C-26 -80 -50 -74 -58 -96M-6 -56C-12 -88 -28 -96 -24 -122M6 -56C12 -88 28 -96 24 -122M12 -52C26 -80 50 -74 58 -96"/><path fill="${C.n}" stroke="none" d="M-17 -52Q0 -66 17 -52Q25 0 13 62L20 72H-20L-13 62Q-25 0 -17 -52Z"/></g>`;
+const jelly=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><g fill="none" stroke="${C.n}" stroke-width="5" stroke-linecap="round"><path d="M-70 8C-86 50 -58 74 -74 122M-42 12C-52 56 -30 82 -44 140M42 12C52 56 30 82 44 140M70 8C86 50 58 74 74 122"/><path stroke="${C.e}" stroke-width="9" d="M-14 8C-24 50 -4 66 -16 108M14 8C24 50 4 66 16 108"/></g><path fill="${C.e}" d="M-86 10C-86 -100 86 -100 86 10Q64 24 43 10Q21 24 0 10Q-21 24 -43 10Q-64 24 -86 10Z"/><path fill="none" stroke="${C.m}" stroke-width="5" stroke-linecap="round" d="M-58 -22Q-44 -54 -14 -60"/></g>`;
+const coral=`<g fill="none" stroke="${C.e}" stroke-width="13" stroke-linecap="round"><path d="M0 60V-10M0 26Q-38 20 -40 -28M0 8Q34 0 36 -44M-37 -4Q-58 -10 -60 -36M0 -10Q-4 -40 -14 -58"/></g>`;
+const pic=(g,vb)=>`<svg viewBox="${vb}" aria-hidden="true" style="height:7rem">${g}</svg>`;
+
+const layers=()=>{
+ const P='M128 74L116 112Q98 172 114 252Q150 272 186 252Q202 172 184 112L172 74';
+ const B='M392 170Q396 44 520 44Q644 44 648 170Q600 142 556 150L552 206H488L484 150Q440 142 392 170Z';
+ const Q='M508 208L510 142Q466 124 424 146Q458 92 520 90Q582 92 616 146Q574 124 530 142L532 208';
+ return `<svg viewBox="30 0 650 336" id="laysvg" role="img" aria-label="Разрез полипа и медузы">
+ <g class="lay" data-l="e"><path fill="none" stroke="${C.e}" stroke-width="13" stroke-linecap="round" d="M110 88C80 78 74 40 50 44M120 74C112 46 98 40 98 18M180 74C188 46 202 40 202 18M190 88C220 78 226 40 250 44M410 168C404 200 416 220 408 246M446 156C440 190 452 214 444 240M594 156C600 190 588 214 596 240M630 168C636 200 624 220 632 246"/><path d="${P}" fill="none" stroke="${C.e}" stroke-width="62"/><path d="${B}" fill="${C.e}" stroke="${C.e}" stroke-width="16" stroke-linejoin="round"/></g>
+ <g class="lay" data-l="m"><path d="${P}" fill="none" stroke="${C.m}" stroke-width="43"/><path d="${B}" fill="${C.m}"/></g>
+ <g class="lay" data-l="n"><path d="${P}" fill="none" stroke="${C.n}" stroke-width="28"/><path d="${Q}" fill="none" stroke="${C.n}" stroke-width="17"/></g>
+ <g class="lay" data-l="c"><path d="${P}" fill="#fff"/><path d="${Q}" fill="#fff"/></g>
+ <text x="150" y="326" text-anchor="middle" font-size="28" font-weight="650">Полип</text><text x="520" y="326" text-anchor="middle" font-size="28" font-weight="650">Медуза</text></svg>`};
+
+const star=(x,y)=>`<path d="M${x-22} ${y-9}L${x} ${y}L${x+22} ${y-8}M${x-18} ${y+10}L${x} ${y}L${x+19} ${y+10}M${x} ${y-15}V${y}" stroke="${C.i}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="6" fill="${C.i}"/>`;
+const tri=(x,y,f=1)=>`<path d="M${x} ${y-34*f}L${x+10} ${y}H${x-10}Z" fill="${C.e}"/>`;
+const tissue=top=>{
+ let s='';const xs=[14,62,110,158,206,254,302];
+ if(top){
+  s+=`<g class="cell" data-c="0">${[0,2,4].map(i=>`<rect x="${xs[i]}" y="50" width="42" height="100" rx="9" fill="${C.n}"/><circle cx="${xs[i]+21}" cy="92" r="8" fill="${C.i}"/><path d="M${xs[i]-2} 144h46" stroke="${C.i}" stroke-width="5"/>`).join('')}</g>`;
+  s+=`<g class="cell" data-c="1"><rect x="${xs[5]}" y="50" width="42" height="100" rx="9" fill="${C.m}" stroke="${C.e}" stroke-width="2"/>${[[12,18],[28,26],[14,40],[30,52],[14,66],[28,80]].map(([a,b])=>`<circle cx="${xs[5]+a}" cy="${50+b}" r="5" fill="${C.e}"/>`).join('')}</g>`;
+  s+=`<g class="cell" data-c="2">${star(131,164)}${star(228,164)}</g>`;
+  s+=`<g class="cell" data-c="3">${tri(108,140)}${tri(204,140)}</g>`;
+  s+=`<g class="cell" data-c="4">${[1,3].map(i=>`<rect x="${xs[i]}" y="50" width="42" height="100" rx="16" fill="#fff" stroke="${C.e}" stroke-width="3"/><ellipse cx="${xs[i]+21}" cy="90" rx="13" ry="24" fill="${C.m}" stroke="${C.e}" stroke-width="2"/><path d="M${xs[i]+13} 78q8 7 16 0m-16 10q8 7 16 0m-16 10q8 7 16 0" fill="none" stroke="${C.e}" stroke-width="2"/><path d="M${xs[i]+8} 52L${xs[i]+3} 32" stroke="${C.i}" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>`;
+  s+=`<g class="cell" data-c="5"><rect x="${xs[6]}" y="42" width="44" height="108" rx="20" fill="${C.m}"/><circle cx="324" cy="74" r="15" fill="${C.e}"/><circle cx="324" cy="74" r="5" fill="#fff"/><path d="M314 112q5 -7 10 0t10 0M314 128q5 -7 10 0t10 0" fill="none" stroke="${C.e}" stroke-width="2.5"/></g><rect x="8" y="176" width="344" height="14" fill="${C.m}"/><text x="180" y="212" text-anchor="middle" font-size="15">Мезоглея</text><text x="180" y="22" text-anchor="middle" font-size="15">Наружная среда</text>`;
+ }else{
+  s+=`<text x="180" y="18" text-anchor="middle" font-size="15">Мезоглея</text><rect x="8" y="26" width="344" height="14" fill="${C.m}"/>`;
+  s+=`<g class="cell" data-c="0">${[0,2,4].map((i,k)=>`<path d="M${xs[i]} 66h42v84q0 12 -10 12q-6 0 -10 -4q-6 14 -14 ${k==1?22:6}q-8 -2 -8 -18z" fill="${C.n}"/><circle cx="${xs[i]+21}" cy="108" r="8" fill="${C.i}"/><path d="M${xs[i]+27} 160q-8 12 0 24M${xs[i]+37} 160q-8 12 0 24" stroke="${C.e}" stroke-width="2.5" fill="none"/><path d="M${xs[i]-2} 70h46" stroke="${C.i}" stroke-width="5"/>`).join('')}</g>`;
+  s+=`<g class="cell" data-c="1">${[1,3].map(i=>`<path d="M${xs[i]+21} 64Q${xs[i]+48} 112 ${xs[i]+21} 162Q${xs[i]-6} 112 ${xs[i]+21} 64Z" fill="${C.e}"/>${[90,106,122,138].map((y,j)=>`<circle cx="${xs[i]+17+j%2*8}" cy="${y}" r="3.5" fill="#fff"/>`).join('')}`).join('')}</g>`;
+  s+=`<g class="cell" data-c="2">${star(131,54)}${star(228,54)}</g>`;
+  s+=`<g class="cell" data-c="3">${tri(275,74,-1)}${tri(256,74,-1)}</g>`;
+  s+=`<g class="cell" data-c="4"><rect x="${xs[6]}" y="64" width="44" height="98" rx="20" fill="${C.m}"/><circle cx="324" cy="92" r="15" fill="${C.e}"/><circle cx="324" cy="92" r="5" fill="#fff"/><path d="M314 126q5 -7 10 0t10 0M314 142q5 -7 10 0t10 0" fill="none" stroke="${C.e}" stroke-width="2.5"/></g><text x="180" y="208" text-anchor="middle" font-size="15">Кишечная полость</text>`;
+ }
+ return `<svg viewBox="0 0 360 220" role="img" aria-label="Схема слоя клеток">${s}</svg>`};
+const cellSlide=(top,d)=>`<div class="two top"><div class="list c">${d.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div><div><div class="fig">${tissue(top)}</div><div class="info" aria-live="polite"></div></div></div>`;
+const ecto=[['Эпителиально-мускульные','Образуют покров тела и содержат мышечные волокна. Функции: покровная и двигательная.'],['Пигментные','Придают телу окраску. Она наиболее выражена у медуз, полипов и кораллов.'],['Нервные','Имеют звёздчатую форму и лежат под эпителиально-мускульными. Вместе образуют диффузную нервную систему, то есть нервную сеть.'],['Промежуточные','Мелкие малодифференцированные клетки у оснований более крупных. Из них могут образоваться любые клетки тела, поэтому они участвуют в размножении и регенерации.'],['Стрекательные','Содержат капсулу с ядовитой жидкостью и стрекательную нить. Постоянно обновляются за счёт промежуточных клеток.'],['Половые','У гидроидных это яйцеклетки и сперматозоиды. Развиваются из промежуточных клеток в определённые периоды жизни.']];
+const endo=[['Эпителиально-мускульные пищеварительные','Выстилают кишечную полость. Имеют 2–5 жгутиков и образуют ложноножки. Обеспечивают движение и внутриклеточное пищеварение.'],['Железистые','Выделяют в кишечную полость ферменты, которые обеспечивают полостное пищеварение.'],['Нервные','Есть и во внутреннем слое. Их строение описано на слайде «Клетки эктодермы».'],['Промежуточные','Есть и во внутреннем слое. Их свойства описаны на слайде «Клетки эктодермы».'],['Половые','Во внутреннем слое находятся у сцифомедуз. У гидроидных они в эктодерме.']];
+
+const S=[
+['Введение','Титул',`<div class="two"><div><h1>Кишечно&shy;полостные</h1><p style="font-size:1.25rem;margin-top:1rem">Тип животных: строение, жизнь и размножение</p><button class="go" data-go="1">Начать</button><p class="mute" style="margin-top:1.2rem;font-size:.92rem">Листайте кнопками, стрелками или свайпом. Слова ${term('с точками','Так выглядят подсказки к терминам')} можно нажимать.</p></div><svg viewBox="0 -12 360 362" aria-hidden="true"><g class="float">${jelly(190,130,1.45)}</g><g class="float" style="animation-delay:-2s">${jelly(52,70,.38)}</g></svg></div>`],
+['Введение','Содержание',null],
+['Общая характеристика','Три класса',`<h2>Три класса, и почти все живут в море</h2><div class="two top"><div><div class="big">10 000</div><p>${term('видов','На с. 46 учебника указано 10 000 видов, а на с. 49 — около 9000')} в типе</p><p><b>Среда:</b> морские водоёмы и несколько пресноводных видов.</p><p><b>Образ жизни:</b> свободноживущие. Одни плавают, другие прикреплены.</p></div><div><div style="display:flex">${pic(hydra(0,60,1),'-75 -70 150 210')}${pic(jelly(0,0,1),'-100 -90 200 240')}${pic(coral,'-80 -75 140 145')}</div><div style="margin-top:.8rem">${cards([['Гидроидные','Пример: пресноводная гидра, одиночный полип. Морские гидроидные полипы образуют колонии.'],['Сцифоидные','Это сцифомедузы. Пример: аурелия. От их «желудка» отходят 4 или 8 лучевых каналов.'],['Коралловые полипы','Образуют колонии. У шестилучевых кораллов скелет наружный, известковый или роговой. У восьмилучевых есть внутренняя опорная пластинка.']]).replace('class="cards"','class="cards" style="grid-template-columns:1fr"')}</div></div></div>`],
+['Общая характеристика','Размеры',`<h2>Самые крупные в 2000 раз больше самых мелких</h2><div class="fig"><svg viewBox="0 0 360 150" id="scale" role="img" aria-label="Шкала размеров от 1 миллиметра до 2 метров и более"><line x1="30" x2="330" y1="86" y2="86" stroke="${C.m}" stroke-width="12" stroke-linecap="round"/><line x1="30" x2="320" y1="86" y2="86" stroke="#1A56E8" stroke-width="12" stroke-linecap="round"/>${[['1 мм',0],['1 см',1],['10 см',2],['1 м',3]].map(([t,d])=>`<text x="${30+d*87.85}" y="122" text-anchor="middle" font-size="14">${t}</text><path d="M${30+d*87.85} 97v8" stroke="${C.i}" stroke-width="1.5"/>`).join('')}<g class="pt" data-tip="Самые мелкие: 1 мм" tabindex="0" role="button" aria-label="1 миллиметр"><circle cx="30" cy="86" r="20" fill="transparent"/><circle cx="30" cy="86" r="11" fill="#fff" stroke="${C.e}" stroke-width="5"/></g><g class="pt" data-tip="Самые крупные: 2 м и более. Это 2000 мм." tabindex="0" role="button" aria-label="2 метра и более"><circle cx="320" cy="86" r="20" fill="transparent"/><circle cx="320" cy="86" r="11" fill="#fff" stroke="${C.e}" stroke-width="5"/></g><text x="16" y="50" font-size="22" font-weight="700">1 мм</text><text x="350" y="50" text-anchor="end" font-size="22" font-weight="700">2 м и более</text></svg></div><p style="margin-top:1rem">Каждое деление шкалы в 10 раз больше предыдущего. Нажмите на точки, чтобы увидеть подсказки.</p>`],
+['Общая характеристика','Ароморфозы',`<h2>Семь ${term('ароморфозов','Ароморфозы здесь — важные новые черты, появившиеся в результате эволюции')} изменили строение животных</h2>${cards([['Многоклеточность','Организм состоит из совокупности клеток, которые выполняют общую функцию.'],['Лучевая симметрия','Через тело можно провести несколько плоскостей. Каждая делит его на две симметричные части.'],['Двуслойное строение','В развитии появляются два зародышевых листка: наружный (эктодерма) и внутренний (энтодерма).'],['Дифференцировка клеток','В наружном и внутреннем слоях разные клетки, и каждая выполняет свои функции.'],['Диффузная нервная система','Нервные клетки вместе образуют нервную сеть.'],['Полостное пищеварение','Пища расщепляется в полости до того, как попадёт в клетку. У простейших пищеварение внутриклеточное.'],['Смена жизненных форм','Бесполое поколение (полип) сменяется половым (медузой). Это чередование называется метагенезом.']])}`],
+['Общая характеристика','Лучевая симметрия',`<h2>Лучевая симметрия связана с прикреплённым образом жизни</h2><div class="two"><div class="fig"><svg viewBox="-150 -150 300 300" id="sym" role="img" aria-label="Вид сверху, плоскость симметрии"></svg></div><div><div class="seg" id="symseg"><button data-n="4">4 луча</button><button data-n="6">6 лучей</button><button data-n="8">8 лучей</button></div><p>Каждая плоскость делит тело на две симметричные части. По числу плоскостей различают четырёх-, шести- и восьмилучевую симметрию.</p><button class="go" id="plane">Следующая плоскость</button><p id="planeN" aria-live="polite" class="mute" style="margin-top:.7rem"></p></div></div>`],
+['Строение','Слои тела',`<h2>Тело состоит из двух слоёв клеток, между ними мезоглея</h2><div class="two"><div class="fig">${layers()}</div><div><div class="list c" id="laybtn">${[['e','Эктодерма',C.e],['m','Мезоглея',C.m],['n','Энтодерма',C.n],['c','Кишечная полость','#fff']].map(([k,t,c])=>`<button data-l="${k}"><span class="dot" style="background:${c}"></span>${t}</button>`).join('')}</div><div class="info" id="layinfo" aria-live="polite"></div></div></div>`],
+['Строение','Клетки эктодермы',`<h2>В эктодерме шесть видов клеток</h2><div class="cs" data-top="1">${cellSlide(1,ecto)}</div>`],
+['Строение','Клетки энтодермы',`<h2>Клетки энтодермы переваривают пищу и двигают тело</h2><div class="cs">${cellSlide(0,endo)}</div>`],
+['Строение','Стрекательная клетка',`<h2>Стрекательная клетка поражает жертву ядовитой нитью</h2><div class="two"><div class="fig"><svg viewBox="0 0 360 330" id="sting" role="img" aria-label="Схема стрекательной клетки"><rect x="0" y="0" width="360" height="62" rx="8" fill="${C.m}"/><text x="14" y="36" font-size="15">Кожа жертвы</text><path d="M128 150Q180 118 232 150Q246 240 210 316H150Q114 240 128 150Z" fill="${C.n}"/><ellipse cx="180" cy="212" rx="34" ry="54" fill="#fff" stroke="${C.e}" stroke-width="4"/><path id="coil" d="M180 164V186q-24 4 -20 12t40 4q6 10 -20 10t-20 10q4 8 40 4q6 12 -20 12t-18 8" fill="none" stroke="${C.e}" stroke-width="4" stroke-linecap="round"/><path id="thread" pathLength="1" d="M180 212V140C180 110 200 100 190 74S170 50 184 26" fill="none" stroke="${C.e}" stroke-width="5" stroke-linecap="round"/><path d="M140 146L128 112" stroke="${C.i}" stroke-width="4" stroke-linecap="round"/><circle cx="180" cy="290" r="9" fill="${C.i}"/><g font-size="14"><path d="M126 118L92 104M214 214H254" stroke="${C.i}" stroke-width="1.5"/><text x="6" y="92">Чувствительный</text><text x="6" y="109">волосок</text><text x="258" y="210">Капсула</text><text x="258" y="227">с ядовитой</text><text x="258" y="244">жидкостью</text><g class="fired"><path d="M198 92H240" stroke="${C.i}" stroke-width="1.5"/><text x="244" y="88">Стрекательная</text><text x="244" y="105">нить</text></g><g class="rest"><path d="M98 232H160" stroke="${C.i}" stroke-width="1.5"/><text x="6" y="228">Свёрнутая</text><text x="6" y="245">нить</text></g></g></svg></div><div><p>В покое нить свёрнута внутри капсулы.</p><button class="go" id="shoot">Выбросить нить</button><h3 style="margin-top:1.4rem">Что делают разные стрекательные клетки</h3><ul style="padding-left:1.2rem"><li>пробивают покровы</li><li>опутывают жертву</li><li>удерживают добычу</li></ul></div></div>`],
+['Строение','Полип и медуза',`<h2>Полип прикреплён, медуза свободно плавает</h2>${table(['',term('Полип','Слово «полип» означает «многоногий»').replace('class="term"','class="term" style="color:#fff"'),'Медуза'],[['Форма','Вытянутый мешок','Колокол, зонтик или блюдце'],['Образ жизни','Задний конец прикреплён постоянно или временно','Свободноплавающая стадия'],['Рот и щупальца','Рот окружён щупальцами','Рот под сводом, щупальца по краю купола'],['Полость','Простая, неразветвлённая','Сложная, с ветвящимися каналами'],['Одиночность','Одиночные (гидра) или колониальные','Всегда одиночные'],['Размножение','Бесполое и половое','Только половое']])}`],
+['Жизнедеятельность','Движение и чувства',`<h2>Нервная сеть и мышечные волокна управляют телом</h2><div class="tabs"><div class="seg"><button>Движение</button><button>Раздражимость</button><button>Органы чувств</button></div>
+<div class="pane two"><div class="fig"><svg viewBox="-110 -140 220 230" aria-hidden="true"><path d="M-100 78H100" stroke="${C.m}" stroke-width="8" stroke-linecap="round"/><g class="mv" id="mvh" style="transform-origin:50% 100%">${hydra()}</g></svg></div><div><div class="seg" id="mvb"><button data-m="e">Сократить эктодерму</button><button data-m="n">Сократить энтодерму</button></div><p id="mvt" aria-live="polite">Выберите, волокна какого слоя сокращаются.</p><p><b>Гидра</b> шагает и кувыркается, <b>актиния</b> ползает, <b>медузы</b> движутся ${term('реактивно','Реактивный способ движения указан в учебнике как характерный для медуз')}.</p></div></div>
+<div class="pane two"><div class="fig"><svg viewBox="-110 -140 220 230" aria-hidden="true"><path d="M-100 78H100" stroke="${C.m}" stroke-width="8" stroke-linecap="round"/><g class="mv" id="irh" style="transform-origin:50% 100%">${hydra()}<path d="M-16 -44L14 -22L-19 0L17 22L-13 44M16 -44L-18 -22L19 0L-16 22L13 44" stroke="${C.e}" stroke-width="2" fill="none"/></g><path class="mv" id="needle" d="M100 28H46" stroke="${C.i}" stroke-width="4" stroke-linecap="round"/></svg></div><div><p>Раздражимость проявляется как простейшие ${term('рефлексы','Пример рефлекса: в ответ на укол иглой всё тело гидры сжимается')}. Её обеспечивает диффузная нервная система.</p><button class="go" id="prick">Уколоть гидру</button><p id="prt" aria-live="polite" style="margin-top:.8rem"></p></div></div>
+<div class="pane">${table(['Чувство','Прикреплённые формы','Подвижные формы'],[['Осязание','Есть','Есть'],['Равновесие','Нет','Есть: '+term('статоцисты','Статоцисты — органы равновесия')],['Зрение','Нет','Есть: простые глаза']])}</div></div>`],
+['Жизнедеятельность','Пищеварение',`<h2>Пища переваривается сначала в полости, затем в клетках</h2><div class="two"><div class="fig"><svg viewBox="-120 -140 240 240" aria-hidden="true"><path fill="none" stroke="${C.n}" stroke-width="10" stroke-linecap="round" d="M-24 -52C-38 -84 -70 -70 -84 -96M-14 -58C-20 -90 -40 -100 -36 -128M14 -58C20 -90 40 -100 36 -128M24 -52C38 -84 70 -70 84 -96"/><path d="M-12 -60L-24 -40Q-40 20 -22 78H22Q40 20 24 -40L12 -60" fill="#fff" stroke="${C.n}" stroke-width="16" stroke-linejoin="round"/><g id="enz" class="mv" fill="#1A56E8" style="opacity:0"><circle cx="-14" cy="0" r="3"/><circle cx="16" cy="-8" r="3"/><circle cx="-12" cy="40" r="3"/><circle cx="15" cy="44" r="3"/><circle cx="0" cy="-18" r="3"/></g><circle id="food" class="mv" r="11" fill="${C.i}"/><g id="bits" class="mv" fill="${C.i}" style="opacity:0"><circle cx="-31" cy="10" r="4"/><circle cx="31" cy="18" r="4"/><circle cx="-28" cy="44" r="4"/><circle cx="29" cy="48" r="4"/></g></svg></div><div><p class="mute" id="dgn"></p><h3 id="dgh"></h3><p id="dgt" aria-live="polite" style="min-height:4.4em"></p><div class="seg" style="margin:0"><button id="dgp">Назад</button><button id="dgx" class="on">Дальше</button></div><div style="margin-top:1rem">${table(['','Полостное','Внутриклеточное'],[['Где','В кишечной полости','В клетках энтодермы'],['Чем','Ферменты железистых клеток','Пищеварительные клетки с ложноножками']])}</div></div></div>`],
+['Жизнедеятельность','Дыхание и регенерация',`<h2>Гидра может вырасти из 1/200 части тела</h2><div class="two top"><div><h3>${term('Регенерация','Восстановление утраченных или повреждённых частей тела')}</h3><div class="g200" role="img" aria-label="200 клеточек, одна закрашена" style="margin:.6rem 0">${'<i></i>'.repeat(200)}</div><p>Всё поле — тело гидры, тёмный квадрат — часть, из которой вырастет новая.</p><p>Это возможно благодаря делению и дифференцировке промежуточных клеток.</p></div><div><div class="fig"><svg viewBox="0 0 360 170" id="reg" role="img" aria-label="Схема регенерации гидры"><g data-s="0">${hydra(180,96,.8)}</g><g data-s="1"><svg x="60" y="0" width="120" height="170" viewBox="-75 -130 150 212"><clipPath id="u"><rect x="-75" y="-130" width="150" height="130"/></clipPath><g clip-path="url(#u)">${hydra()}</g></svg><svg x="180" y="0" width="120" height="170" viewBox="-75 -130 150 212"><clipPath id="d"><rect x="-75" y="4" width="150" height="80"/></clipPath><g clip-path="url(#d)">${hydra()}</g></svg></g><g data-s="2">${hydra(110,120,.48)}${hydra(250,120,.48)}</g><g data-s="3">${hydra(100,96,.8)}${hydra(260,96,.8)}</g></svg></div><button class="go" id="cut">Разрезать гидру</button><p id="regt" aria-live="polite" style="margin-top:.6rem"></p><h3 style="margin-top:1.2rem">Дыхание</h3><p>Всей поверхностью тела. Кислород растворён в воде.</p></div></div>`],
+['Жизнедеятельность','Размножение',`<h2>Размножение бывает бесполым и половым</h2><div class="tabs"><div class="seg"><button>Сравнение</button><button>Гидра по сезонам</button><button>Цикл медузы</button></div>
+<div class="pane">${table(['','Пресно&shy;водная гидра','Морские гидроидные','Сцифоидные'],[['Бесполое','Почкование','Есть',term('Стробиляция','Молодые медузы образуются из общего полипа. Пример: аурелия')],['Оплодотво&shy;рение','В материнском организме','В воде','В воде'],['Развитие','Прямое','С метамор&shy;фозом','С метамор&shy;фозом'],['Личинка','Нет','Планула','Планула']],'t15')}<p style="margin-top:.8rem">Большинство кишечнополостных раздельнополые, но некоторые гидроидные — ${term('гермафродиты','Двуполые организмы')}.</p></div>
+<div class="pane two top"><div><div class="fig"><svg viewBox="0 0 360 170" aria-hidden="true">${hydra(60,96,.75)}${hydra(180,96,.75)}<circle cx="198" cy="100" r="10" fill="${C.e}"/>${hydra(290,96,.75)}${hydra(322,92,.26)}<path d="M108 96h20M232 96h16" stroke="${C.i}" stroke-width="3"/><path d="M128 90l10 6l-10 6zM246 90l10 6l-10 6z" fill="${C.i}"/></svg></div><h3 style="margin-top:.8rem">Летом: почкование</h3><p>Условия благоприятные. На теле появляется бугорок, и из него формируется особь, идентичная материнской.</p></div><div><div class="fig"><svg viewBox="0 0 360 170" aria-hidden="true">${hydra(60,96,.75)}<circle cx="78" cy="100" r="8" fill="${C.e}"/><circle cx="180" cy="96" r="30" fill="${C.e}"/><circle cx="180" cy="96" r="18" fill="${C.m}"/>${hydra(300,96,.75)}<path d="M108 96h20M226 96h20" stroke="${C.i}" stroke-width="3"/><path d="M128 90l10 6l-10 6zM246 90l10 6l-10 6z" fill="${C.i}"/></svg></div><h3 style="margin-top:.8rem">Осенью: половое размножение</h3><p>Условия неблагоприятные. Яйцеклетки и сперматозоиды созревают в разное время, поэтому гидра не оплодотворяет сама себя.</p></div></div>
+<div class="pane two"><div class="fig"><svg viewBox="0 0 360 300" id="cyc" role="group" aria-label="Цикл развития медузы"></svg></div><div><h3 id="cych"></h3><p id="cyct" aria-live="polite" style="min-height:4.5em"></p><button class="go" id="cycn">Следующая стадия</button><p style="margin-top:1rem">Чередование бесполого и полового поколений называется ${term('метагенезом','Бесполое поколение — полип, половое — медуза')}.</p></div></div></div>`],
+['Итог','Выводы и тест',`<div id="sumv"><h2>Семь признаков, по которым узнают кишечнополостных</h2><ul class="sum"><li>Двухслойное тело</li><li>Радиальная симметрия</li><li>Две жизненные формы: полип и медуза</li><li>Дифференциация клеток</li><li>Стрекательные клетки</li><li>Нервная система диффузного типа</li><li>Полостное пищеварение в кишечной полости</li></ul><button class="go" id="qs">Начать тест</button></div><div id="qv" hidden style="max-width:44rem;margin:auto"></div>`]
+];
+const secs=[...new Set(S.map(s=>s[0]))];
+S[1][2]=`<h2>Содержание</h2><nav class="toc">${[[0,1],[2],[3,4]].map(c=>`<section>${c.map(n=>secs[n]).map(k=>`<div><h3>${k}</h3>${S.map((s,i)=>s[0]==k&&i!=1?`<button data-go="${i}"><i>${i+1}</i>${s[1]}</button>`:'').join('')}</div>`).join('')}</section>`).join('')}</nav>`;
+$('#deck').innerHTML=S.map((s,i)=>`<section class="slide" aria-label="Слайд ${i+1}: ${s[1]}"><div class="in">${s[2]}</div></section>`).join('');
+
+/* навигация */
+const sl=$$('.slide');let cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));hide();
+ sl.forEach((e,i)=>{e.classList.toggle('on',i==cur);e.classList.toggle('before',i<cur);e.inert=i!=cur});
+ sl[cur].scrollTop=0;$('#prev').disabled=cur==0;$('#next').disabled=cur==S.length-1;
+ $('#num').textContent=`${cur+1} / ${S.length}`;$('.track div').style.width=(cur+1)/S.length*100+'%';
+ $('.track').setAttribute('aria-valuemax',S.length);$('.track').setAttribute('aria-valuenow',cur+1);
+ $('#sec').textContent=cur?S[cur][0]:'';$('#toc').style.visibility=cur==1?'hidden':'visible'}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#toc').onclick=()=>go(1);
+const fs=$('#fs');if(!document.fullscreenEnabled)fs.hidden=true;
+fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+document.onfullscreenchange=()=>fs.textContent=document.fullscreenElement?'Свернуть':'На весь экран';
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key=='Home')go(0);else if(e.key=='End')go(S.length-1);else if(e.key=='Escape')hide();
+ else if((e.key=='Enter'||e.key==' ')&&e.target.matches('g[role=button]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+let t0;const dk=$('#deck');
+dk.addEventListener('touchstart',e=>{t0=e.touches.length==1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+dk.addEventListener('touchend',e=>{if(!t0)return;const c=e.changedTouches[0],x=c.clientX-t0[0],y=c.clientY-t0[1];t0=null;if(Math.abs(x)>55&&Math.abs(x)>1.6*Math.abs(y))go(cur+(x<0?1:-1))},{passive:true});
+
+/* подсказки */
+const tip=$('#tip');let tipEl;
+function hide(){tip.classList.remove('on');tipEl=null}
+function show(el){tipEl=el;tip.textContent=el.dataset.tip;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+ tip.style.top=(r.top-h-10>8?r.top-h-10:r.bottom+10)+'px';tip.classList.add('on')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tip]');t?show(t):hide();
+ const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+if(matchMedia('(hover:hover)').matches)$$('[data-tip]').forEach(t=>{t.onmouseenter=()=>show(t);t.onmouseleave=hide});
+sl.forEach(s=>s.addEventListener('scroll',hide,{passive:true}));addEventListener('resize',hide);
+
+/* карточки и вкладки */
+$$('.card>button').forEach(b=>b.onclick=()=>{const c=b.parentNode,o=!c.classList.contains('open');
+ $$('.card',c.parentNode).forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});
+ c.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+const pick=(bs,b)=>bs.forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});
+$$('.tabs').forEach(t=>{const bs=$$('.seg',t)[0].querySelectorAll('button'),ps=$$('.pane',t);
+ bs.forEach((b,i)=>b.onclick=()=>{pick([...bs],b);ps.forEach((p,j)=>p.hidden=i!=j)});bs[0].click()});
+$$('.cs').forEach(c=>{const d=c.dataset.top?ecto:endo,bs=$$('.list button',c);
+ bs.forEach((b,i)=>b.onclick=()=>{pick(bs,b);$$('.cell',c).forEach(g=>g.classList.toggle('hl',+g.dataset.c==i));$('.info',c).innerHTML=`<h3>${d[i][0]}</h3><p>${d[i][1]}</p>`});bs[0].click()});
+
+/* симметрия */
+let N=4,K=0;
+function sym(){const step=360/N;let r='';for(let i=0;i<N;i++)r+=`<path transform="rotate(${i*step})" d="M-13 -40Q-17 -92 0 -122Q17 -92 13 -40Z"/>`;
+ const body=`${r}<circle r="52"/>`;const a=K*180/N;
+ $('#sym').innerHTML=`<defs><clipPath id="hf"><rect x="0" y="-160" width="160" height="320" transform="rotate(${a})"/></clipPath></defs><g fill="${C.n}">${body}</g><g clip-path="url(#hf)"><g fill="${C.e}">${body}</g></g><circle r="15" fill="#fff"/>${[...Array(N)].map((_,i)=>`<path transform="rotate(${i*180/N})" d="M0 -142V142" stroke="${C.i}" stroke-width="${i==K?4:1}" stroke-dasharray="${i==K?'':'4 6'}" opacity="${i==K?1:.45}"/>`).join('')}`;
+ $('#planeN').textContent=`Плоскость ${K+1} из ${N}`}
+$$('#symseg button').forEach(b=>b.onclick=()=>{pick($$('#symseg button'),b);N=+b.dataset.n;K=0;sym()});$('#symseg button').click();
+$('#plane').onclick=()=>{K=(K+1)%N;sym()};
+
+/* слои */
+const L={e:['Эктодерма','Наружный слой клеток.'],m:['Мезоглея','Неклеточное студневидное вещество между слоями у медуз и гидроидных полипов.'],n:['Энтодерма','Внутренний слой клеток. Он ограничивает кишечную полость.'],c:['Кишечная (гастральная) полость','Сообщается с внешней средой через рот, окружённый щупальцами. От неё произошло название типа.']};
+function lay(k){pick($$('#laybtn button'),$(`#laybtn [data-l=${k}]`));$('#laysvg').classList.add('dim');$$('.lay').forEach(g=>g.classList.toggle('hl',g.dataset.l==k));$('#layinfo').innerHTML=`<h3>${L[k][0]}</h3><p>${L[k][1]}</p>`}
+$$('#laybtn button,.lay').forEach(b=>b.addEventListener('click',()=>lay(b.dataset.l)));
+$('#layinfo').innerHTML='<p>Нажмите на слой на рисунке или в списке.</p>';
+
+$('#shoot').onclick=e=>{const o=$('#sting').classList.toggle('shot');e.target.textContent=o?'Вернуть схему в покой':'Выбросить нить'};
+$$('#mvb button').forEach(b=>b.onclick=()=>{pick($$('#mvb button'),b);const e=b.dataset.m=='e';$('#mvh').style.transform=e?'scale(1.15,.62)':'scale(.82,1.06)';$('#mvt').textContent=e?'Сократились продольные волокна эктодермы: тело и щупальца укорачиваются.':'Сократились поперечные волокна энтодермы: тело вытягивается в длину.'});
+$('#prick').onclick=e=>{const o=e.target.dataset.o=e.target.dataset.o=='1'?'0':'1';$('#needle').style.transform=o=='1'?'translateX(-28px)':'';$('#irh').style.transform=o=='1'?'scale(1.2,.6)':'';$('#prt').textContent=o=='1'?'Нервная сеть восприняла укол, и сжалось всё тело.':'';e.target.textContent=o=='1'?'Убрать иглу':'Уколоть гидру'};
+
+/* пищеварение */
+const D=[['Захват','Щупальца захватывают добычу. Стрекательные клетки парализуют и удерживают её.',[62,-100,1]],['Попадание в полость','Через рот пища попадает в кишечную полость. У сцифомедуз это «желудок» с 4 или 8 лучевыми каналами.',[0,10,1]],['Полостное пищеварение','Железистые клетки энтодермы выделяют ферменты. Они расщепляют пищу в полости.',[0,14,.7]],['Внутриклеточное пищеварение','Эпителиально-мускульные пищеварительные клетки захватывают частицы пищи ложноножками.',[0,20,.45]],['Удаление остатков','Непереваренные остатки выходят через рот.',[0,-104,.45]]];let dg=0;
+function dig(n){dg=n;const[a,b,[x,y,s]]=D[n];$('#dgn').textContent=`Шаг ${n+1} из ${D.length}`;$('#dgh').textContent=a;$('#dgt').textContent=b;$('#food').style.transform=`translate(${x}px,${y}px) scale(${s})`;$('#food').style.transformOrigin='center';$('#enz').style.opacity=n==2?1:0;$('#bits').style.opacity=n==3?1:0;$('#dgp').disabled=!n;$('#dgx').textContent=n==D.length-1?'Сначала':'Дальше'}
+$('#dgx').onclick=()=>dig((dg+1)%D.length);$('#dgp').onclick=()=>dig(dg-1);dig(0);
+
+/* регенерация */
+const R=[['Разрезать гидру','Целая гидра.'],['Начать регенерацию','Ампутация: тело разделено на две части.'],['Дать подрасти','Регенерация: из каждой части восстановилась гидра.'],['Сначала','Рост: теперь две гидры.']];let rg=0;
+function reg(){$$('#reg>[data-s]').forEach(g=>g.style.display=+g.dataset.s==rg?'':'none');$('#cut').textContent=R[rg][0];$('#regt').textContent=R[rg][1]}
+$('#cut').onclick=()=>{rg=(rg+1)%4;reg()};reg();
+
+/* цикл */
+const Y=[['Медуза','Половое поколение. Половые клетки выделяются в воду.'],['Зигота','Яйцеклетка и сперматозоид сливаются в воде.'],['Планула','Подвижная планктонная личинка. Она ищет место для прикрепления.'],['Полип','Бесполое прикреплённое поколение. Полип растёт.'],['Стробиляция','Из общего полипа образуются молодые медузы.'],['Молодая медуза','Она растёт и становится взрослой медузой.']];let cy=0;
+const pos=i=>{const a=(-90+i*60)*Math.PI/180;return[180+112*Math.cos(a),142+100*Math.sin(a)]};
+$('#cyc').innerHTML=Y.map((_,i)=>{const[x,y]=pos(i),[u,v]=pos((i+1)%6),d=Math.hypot(u-x,v-y),a=(u-x)/d,b=(v-y)/d,ex=u-a*32,ey=v-b*32;return `<path d="M${x+a*28} ${y+b*28}L${ex} ${ey}" stroke="${C.n}" stroke-width="3"/><path transform="translate(${ex} ${ey}) rotate(${Math.atan2(b,a)*180/Math.PI})" d="M-2 -7L9 0L-2 7Z" fill="${C.n}"/>`}).join('')+Y.map((s,i)=>{const[x,y]=pos(i),w=s[0].split(' ');return `<g class="node" data-y="${i}" tabindex="0" role="button" aria-label="${s[0]}"><circle cx="${x}" cy="${y}" r="21"/><text class="n" x="${x}" y="${y+6}" text-anchor="middle" font-size="17">${i+1}</text>${i==5?`<text x="${x-14}" y="${y-44}" text-anchor="middle" font-size="14">Молодая</text><text x="${x-14}" y="${y-28}" text-anchor="middle" font-size="14">медуза</text>`:`<text x="${x+(i==1?14:0)}" y="${y+(i<2?-28:38)}" text-anchor="middle" font-size="14">${s[0]}</text>`}</g>`}).join('');
+function cyc(i){cy=i;$$('.node').forEach((n,j)=>n.classList.toggle('on',i==j));$('#cych').textContent=`${i+1}. ${Y[i][0]}`;$('#cyct').textContent=Y[i][1]}
+$$('.node').forEach(n=>n.onclick=()=>cyc(+n.dataset.y));$('#cycn').onclick=()=>cyc((cy+1)%6);cyc(0);
+
+/* тест */
+const Q=[['Из скольких слоёв клеток состоит тело кишечнополостных?',['Из одного: только эктодерма','Из двух: эктодерма и энтодерма','Из трёх: эктодерма, мезоглея и энтодерма'],1,'Слоёв клеток два. Мезоглея лежит между ними, но она неклеточная.'],
+['Из каких клеток могут образоваться любые другие клетки тела?',['Из железистых','Из стрекательных','Из промежуточных'],2,'Промежуточные клетки малодифференцированы, поэтому участвуют в размножении и регенерации.'],
+['Что верно для медузы?',['Всегда одиночная, размножается половым путём','Образует колонии, размножается почкованием','Прикреплена к субстрату, полость простая'],0,'Медузы свободно плавают, всегда одиночны и размножаются только половым путём.'],
+['Что произойдёт, если сократятся мышечные волокна эктодермы?',['Тело вытянется в длину','Тело укоротится','Из капсулы выйдет стрекательная нить'],1,'Продольные волокна эктодермы укорачивают тело. Поперечные волокна энтодермы, наоборот, удлиняют его.'],
+['Как называется подвижная личинка сцифоидных?',['Планула','Аурелия','Мезоглея'],0,'Планула — планктонная личинка. Аурелия — это медуза, а мезоглея — вещество между слоями клеток.']];
+let q=0,sc=0;const qv=$('#qv');
+function ask(){const[t,o,r,x]=Q[q];qv.innerHTML=`<p class="mute">Вопрос ${q+1} из ${Q.length}</p><h2>${t}</h2>${o.map(a=>`<button class="opt">${a}</button>`).join('')}<div aria-live="polite" id="fb"></div>`;sl[15].scrollTop=0;
+ $$('.opt',qv).forEach((b,i)=>b.onclick=()=>{const ok=i==r;if(ok)sc++;$$('.opt',qv).forEach((z,j)=>{z.disabled=true;if(j==r){z.classList.add('ok');z.textContent='✓ '+z.textContent}else if(j==i){z.classList.add('no');z.textContent='✗ '+z.textContent}});
+ $('#fb').innerHTML=`<p style="margin-top:.8rem"><b>${ok?'Верно.':'Неверно.'}</b> ${x}</p><button class="go" id="qn">${q<Q.length-1?'Следующий вопрос':'Показать результат'}</button>`;$('#qn').onclick=()=>{q++;q<Q.length?ask():res()};$('#qn').scrollIntoView({block:'nearest'})})}
+function res(){qv.innerHTML=`<h2>Ваш результат</h2><div class="big">${sc} из ${Q.length}</div><p style="margin-top:1rem">${sc==5?'Все ответы верные.':sc>=3?'Хороший результат. Повторите темы, где были ошибки.':'Просмотрите слайды ещё раз и попробуйте снова.'}</p><div style="display:flex;flex-wrap:wrap;gap:.6rem"><button class="go" id="qr">Пройти ещё раз</button><button class="go" id="qb">К выводам</button><button class="go" data-go="1">К содержанию</button></div>`;
+ $('#qr').onclick=start;$('#qb').onclick=()=>{qv.hidden=true;$('#sumv').hidden=false}}
+function start(){q=sc=0;$('#sumv').hidden=true;qv.hidden=false;ask()}
+$('#qs').onclick=start;
+go(0);
+</script>
+</body>
+</html>

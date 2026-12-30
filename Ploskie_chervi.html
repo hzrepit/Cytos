@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тип Плоские черви</title>
+<style>
+:root{--ink:#0B1F4B;--mute:#48598A;--blue:#1A56E8;--deep:#0B3BB3;--mid:#6A9DFF;--pale:#CFE0FF;--wash:#F1F6FF;--line:#C9D8F5;--ok:#0A7A4B;--bad:#B3261E}
+*{box-sizing:border-box;margin:0}
+html{font-size:clamp(17px,min(1.5vw,2.65vh),44px)}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.42;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mid);outline-offset:3px;border-radius:.3rem}
+.bar{display:flex;align-items:center;gap:.8rem;padding:.5rem 1.2rem;flex:none}
+.bar button{min-height:44px;padding:.3rem .9rem;border-radius:.6rem;font-weight:600;color:var(--blue)}
+.bar button:hover{background:var(--wash)}
+#home{color:var(--blue);font-weight:600;text-decoration:none;padding:.3rem .9rem;min-height:44px;display:flex;align-items:center}
+#sec{margin-left:auto;color:var(--mute);font-size:.85rem;text-align:right}
+#deck{overflow:hidden;overflow:clip;flex:1;position:relative;min-height:0}
+.slide{position:absolute;inset:0;overflow:auto;padding:.6rem 1.4rem 1.2rem;display:flex;opacity:0;visibility:hidden;transform:translateX(2.5rem);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.slide.before{transform:translateX(-2.5rem)}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+.in{margin:auto;width:100%;max-width:60rem}
+h1{font-size:clamp(2.1rem,9vw,4.6rem);line-height:1.04;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(1.5rem,5.6vw,2.15rem);line-height:1.13;letter-spacing:-.02em;font-weight:720;margin-bottom:1.1rem;text-wrap:balance}
+h2:focus,h1:focus{outline:none}
+h3{font-size:1.12rem;margin-bottom:.35rem}
+p+p{margin-top:.6rem}
+.mute{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+.top{align-items:start}
+.fig{background:var(--wash);border-radius:1rem;padding:.6rem}
+svg{display:block;width:100%;height:auto;max-height:58vh;font-family:inherit}
+svg text{fill:var(--ink)}
+.go{background:var(--blue);color:#fff;font-weight:650;padding:.65rem 1.3rem;border-radius:.7rem;min-height:44px;margin-top:1rem}
+.go:hover{background:var(--deep)}
+.term{display:inline;font-weight:650;color:var(--deep);border-bottom:2px dotted var(--mid);padding:0;line-height:1.2}
+#tip{position:fixed;z-index:9;max-width:min(20rem,88vw);background:var(--ink);color:#fff;padding:.65rem .9rem;border-radius:.6rem;font-size:.92rem;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+#tip.on{opacity:1;visibility:visible}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}
+.card{border:1.5px solid var(--line);border-radius:.8rem;overflow:hidden;background:#fff}
+.card.open{border-color:var(--blue)}
+.card>button{width:100%;min-height:48px;padding:.6rem .9rem;font-weight:650;display:flex;align-items:center;gap:.7rem}
+.card>button:hover{background:var(--wash)}
+.card>button::after{content:"+";margin-left:auto;color:var(--blue);font-size:1.4rem;line-height:1;font-weight:400;transition:transform .2s}
+.card.open>button::after{transform:rotate(45deg)}
+.card .b{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .25s,visibility .25s}
+.card.open .b{grid-template-rows:1fr;visibility:visible}
+.card .b>div{overflow:hidden}
+.card .b p{padding:0 .9rem .8rem;margin:0}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem 2rem}.toc div+div{margin-top:1.1rem}
+.toc h3{color:var(--blue);border-bottom:2px solid var(--pale);padding-bottom:.25rem}
+.toc button{display:flex;gap:.8rem;width:100%;min-height:44px;align-items:center;padding:.2rem .4rem;border-radius:.4rem}
+.toc button:hover{background:var(--wash)}
+.toc i{font-style:normal;color:var(--mute);min-width:1.6em;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.seg button,.list button{border:1.5px solid var(--line);border-radius:.6rem;padding:.4rem .9rem;min-height:44px;font-weight:600}
+.seg button:hover,.list button:hover{border-color:var(--blue)}
+.seg button:disabled{opacity:.4;cursor:default}
+.seg .on,.list .on{background:var(--blue);border-color:var(--blue);color:#fff}
+.list{display:grid;gap:.4rem}
+.list button{display:flex;align-items:center;gap:.6rem;line-height:1.2}
+.dot{width:1rem;height:1rem;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--mute);flex:none}
+.info{border-top:3px solid var(--blue);padding-top:.7rem;margin-top:.9rem;min-height:6.4rem}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--blue);color:#fff;border:0}
+thead th:first-child{border-radius:.6rem 0 0 0}thead th:last-child{border-radius:0 .6rem 0 0}
+tbody th{color:var(--mute);font-weight:600}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem}.ph figure>div{height:min(27vh,14rem);border-radius:.8rem;overflow:hidden;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;font-size:.9rem}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph figcaption{display:flex;flex-wrap:wrap;gap:0 .7rem;align-items:baseline;padding-top:.25rem;line-height:1.3}.ph span{color:var(--mute);font-size:.92rem}.ph a{color:var(--mute);font-size:.7rem;margin-left:auto}
+.big{font-size:clamp(2.2rem,9vw,3.8rem);font-weight:750;line-height:1;letter-spacing:-.03em;color:var(--blue)}
+[hidden]{display:none!important}
+.lay{cursor:pointer;transition:opacity .25s}
+.dim .lay:not(.hl){opacity:.18}
+.cell{transition:opacity .25s;opacity:.2}.cell.hl{opacity:1}
+.mv{transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .4s;transform-box:fill-box}
+#thread{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .6s}
+.shot #thread{stroke-dashoffset:0;opacity:1}.fired{opacity:0;transition:opacity .3s}.shot .fired{opacity:1}.shot .rest{opacity:0}
+#coil{transition:opacity .3s}.shot #coil{opacity:0}
+.node{cursor:pointer}.node circle{fill:#fff;stroke:var(--mid);stroke-width:2;transition:.2s}
+.node.on circle{fill:var(--blue);stroke:var(--blue)}.node text{font-weight:650;pointer-events:none}.node.on text.n{fill:#fff}
+.g200{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:22rem}
+.g200 i{aspect-ratio:1;background:var(--pale);border-radius:2px}.g200 i:first-child{background:var(--deep)}
+.sum{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.6rem}
+.sum li{border-left:4px solid var(--blue);padding:.15rem 0 .15rem .8rem}
+.opt{display:block;width:100%;border:1.5px solid var(--line);border-radius:.7rem;padding:.65rem 1rem;min-height:48px;margin-bottom:.5rem}
+.opt:not(:disabled):hover{border-color:var(--blue);background:var(--wash)}
+.opt:disabled{cursor:default;color:inherit}
+.opt.ok{border-color:var(--ok);background:#E8F6EF;font-weight:650}.opt.no{border-color:var(--bad);background:#FCEDEC}
+.foot{display:flex;align-items:center;gap:1rem;padding:.5rem 1.2rem max(.6rem,env(safe-area-inset-bottom));flex:none}
+.foot button{min-width:3.4rem;min-height:48px;border-radius:.7rem;background:var(--blue);color:#fff;font-size:1.35rem;text-align:center;line-height:1}
+.foot button:hover{background:var(--deep)}.foot button:disabled{background:var(--pale);cursor:default}
+.track{flex:1;height:.4rem;background:var(--pale);border-radius:1rem;overflow:hidden}
+.track div{height:100%;background:var(--blue);transition:width .3s}
+#num{font-variant-numeric:tabular-nums;color:var(--mute);min-width:4em;text-align:center}
+.float{animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-10px)}}
+.cs>.two{grid-template-rows:auto 1fr}.cs .fig{grid-column:2;grid-row:1/3}.cs .info{margin:0}
+.solo .cell{opacity:0}.solo .cell.hl{opacity:1}
+.hb{display:grid;grid-template-columns:6.6em 1fr 3em;gap:.6rem;align-items:center;width:100%;min-height:52px}.hbw i{display:block;height:1.7rem;background:var(--blue);border-radius:.3rem}.hb:hover i{background:var(--deep)}
+.note{background:var(--wash);border-left:4px solid var(--mid);padding:.45rem .9rem;margin-bottom:.9rem;font-size:.95rem}
+.steps{padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:.35rem 0 .7rem 3rem}.steps li::before{content:counter(s);position:absolute;left:0;top:.2rem;width:2rem;height:2rem;border-radius:50%;background:var(--blue);color:#fff;font-weight:650;display:grid;place-items:center}.steps li:not(:last-child)::after{content:"";position:absolute;left:.94rem;top:2.4rem;bottom:0;width:2px;background:var(--pale)}
+@media(max-width:760px){
+ .two,.toc,.sum{grid-template-columns:1fr}.two{gap:1rem}.cards{grid-template-columns:1fr}
+ .slide{padding:.3rem 1.1rem 1rem}.bar,.foot{padding-left:.8rem;padding-right:.8rem}
+ .cs .fig{grid-column:auto;grid-row:auto}
+ svg{max-height:34vh}.info{min-height:0}
+ .list.c{grid-template-columns:1fr 1fr}.list.c button{padding:.35rem .6rem;font-size:.92rem;overflow-wrap:anywhere}
+ table,thead,tbody{display:block}tr{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line);padding:.35rem 0}#t15 tr{grid-template-columns:repeat(3,1fr)}
+ th,td{border:0;padding:.1rem .45rem;font-size:.95rem;min-width:0}#t15 td,#t15 thead th{font-size:.86rem;padding:.1rem .3rem}
+ thead tr{background:var(--blue);border-radius:.6rem;border:0}thead th:first-child{display:none}tbody th{grid-column:1/-1;font-size:.85rem}
+ .ph{gap:.7rem}.ph figure>div{height:19vh}.ph figcaption{font-size:.84rem;gap:0 .4rem}.ph span{font-size:.8rem}.ph a{margin:0;font-size:.68rem}
+ #fs,#sec{display:none}#home{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><button id="toc">☰ Содержание</button><button id="fs">На весь экран</button><a id="home" href="index.html" hidden>Все тесты</a><span id="sec"></span></header>
+<main id="deck"></main>
+<footer class="foot"><button id="prev" aria-label="Предыдущий слайд">←</button><div class="track" role="progressbar" aria-label="Прогресс" aria-valuemin="1"><div></div></div><span id="num"></span><button id="next" aria-label="Следующий слайд">→</button></footer>
+<div id="tip" role="tooltip"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const term=(w,t)=>`<button class="term" data-tip="${t}">${w}</button>`;
+const cards=a=>`<div class="cards">${a.map(([t,b])=>`<div class="card"><button aria-expanded="false">${t}</button><div class="b"><div><p>${b}</p></div></div></div>`).join('')}</div>`;
+const table=(h,rows,id='')=>`<table id="${id}"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const C={e:'#0B3BB3',m:'#CFE0FF',n:'#6A9DFF',i:'#0B1F4B'};
+
+const photos=a=>`<div class="ph">${a.map(([f,t,c,l,p,z])=>`<figure><div><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=960" alt="${t}" style="object-position:${p||'center'};${z||''}" onerror="this.parentNode.textContent='Фото загрузится при подключении к интернету'"></div><figcaption><b>${t}</b><span>${c}</span><a href="https://commons.wikimedia.org/wiki/File:${f}" target="_blank" rel="noopener">${l}</a></figcaption></figure>`).join('')}</div>`;
+/* рисунки */
+const W='M0 -138Q16 -137 38 -112Q29 -102 30 -88Q42 10 27 82Q17 130 0 137Q-17 130 -27 82Q-42 10 -30 -88Q-29 -102 -38 -112Q-16 -137 0 -138Z';
+const worm=(f=C.m)=>`<path d="${W}" fill="${f}" stroke="${C.e}" stroke-width="3" stroke-linejoin="round"/><circle cx="-8" cy="-116" r="4" fill="${C.i}"/><circle cx="8" cy="-116" r="4" fill="${C.i}"/>`;
+const vb='viewBox="-130 -150 260 300"';
+const gut=(c=C.e)=>`<g fill="none" stroke="${c}" stroke-linecap="round" stroke-width="6"><path d="M0 20V-104M0 20C-16 24 -17 50 -10 96M0 20C16 24 17 50 10 96"/><path stroke-width="5" d="${[-92,-72,-52,-32,-12].map(y=>`M-13 ${y-6}L0 ${y}L13 ${y-6}`).join('')}"/><path stroke-width="8" stroke="${C.n}" d="M0 24V44"/></g><circle cx="0" cy="48" r="5" fill="${C.i}"/>`;
+const rung=[-78,-58,-38,-18,2,22,42,62,82];
+const hw=y=>y<-20?17:y<30?17:y<60?14:y<75?11:8;
+const trunk=`<path fill="none" stroke="${C.e}" stroke-width="4" d="M-9 -100Q-17 -90 -17 -60V20Q-17 60 -5 108M9 -100Q17 -90 17 -60V20Q17 60 5 108"/>`;
+const comm=`<path stroke="${C.e}" stroke-width="2.5" d="${rung.map(y=>`M-${hw(y)} ${y}H${hw(y)}`).join('')}"/>`;
+const gang=`<ellipse cx="-8" cy="-101" rx="8" ry="10" fill="${C.e}"/><ellipse cx="8" cy="-101" rx="8" ry="10" fill="${C.e}"/>`;
+const zig=s=>`<path fill="none" stroke="${C.e}" stroke-width="3" stroke-linejoin="round" d="M${s*15} -92${[...Array(18)].map((_,i)=>`L${s*((i%2?17:11)-(i>13?(i-13)*2:0))} ${-82+i*10}`).join('')}"/>`;
+const male=`<g fill="${C.e}">${[-84,-66,-48,-30,-12].map(y=>`<circle cx="-16" cy="${y}" r="4"/><circle cx="16" cy="${y}" r="4"/>`).join('')}</g><path d="M-11 -84V30Q-10 48 0 52M11 -84V30Q10 48 0 52" fill="none" stroke="${C.e}" stroke-width="2.5"/><ellipse cx="0" cy="54" rx="6" ry="9" fill="${C.e}"/>`;
+const fem=`<circle cx="-7" cy="-92" r="5" fill="${C.n}"/><circle cx="7" cy="-92" r="5" fill="${C.n}"/><path d="M-5 -88V66Q-4 76 0 78M5 -88V66Q4 76 0 78" fill="none" stroke="${C.n}" stroke-width="3"/><circle cx="0" cy="82" r="8" fill="${C.n}"/><g fill="${C.n}">${[4,18,32,46,60].map(y=>`<circle cx="-${hw(y)+2}" cy="${y}" r="3"/><circle cx="${hw(y)+2}" cy="${y}" r="3"/>`).join('')}</g>`;
+const cg=(i,s)=>`<g class="cell" data-c="${i}">${s}</g>`;
+const DATA={};
+const pickSlide=(id,svg,d,cls='')=>{DATA[id]=d;return `<div class="cs ${cls}" data-id="${id}"><div class="two top"><div class="list c">${d.map(x=>`<button>${x[0]}</button>`).join('')}</div><div class="fig">${svg}</div><div class="info" aria-live="polite"></div></div></div>`};
+const steps=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const bars=[['Ресничные',8000,'8000 из 15 000 — чуть больше половины'],['Сосальщики',4000,'4000 из 15 000 — около четверти'],['Ленточные',3000,'3000 из 15 000 — пятая часть']];
+
+const body='M20 150Q22 124 70 106Q130 40 180 40Q230 40 290 106Q338 124 340 150Q340 172 310 172H50Q20 172 20 150Z';
+const cross=`<svg viewBox="0 20 360 172" role="img" aria-label="Поперечный срез плоского червя">${cg(1,`<path d="${body}" fill="${C.m}"/>${[[70,140],[95,118],[118,146],[122,92],[150,150],[150,66],[205,64],[212,150],[238,92],[248,140],[268,116],[292,142],[180,156]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${C.n}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="${C.n}"/>`).join('')}`)}${cg(0,`<path d="${body}" fill="none" stroke="${C.e}" stroke-width="13" stroke-linejoin="round"/>`)}${cg(2,`<ellipse cx="180" cy="108" rx="42" ry="29" fill="none" stroke="${C.n}" stroke-width="14"/>`)}${cg(3,`<ellipse cx="180" cy="108" rx="35" ry="22" fill="#fff"/>`)}</svg>`;
+const R=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const wall=`<svg viewBox="0 0 360 230" role="img" aria-label="Слои кожно-мускульного мешка">${cg(0,`${R(11,i=>`<rect x="${14+i*30}" y="28" width="28" height="36" rx="5" fill="${C.n}"/><circle cx="${28+i*30}" cy="47" r="5" fill="${C.i}"/><path d="M${20+i*30} 27q-4 -8 0 -16M${28+i*30} 27q-4 -8 0 -16M${36+i*30} 27q-4 -8 0 -16" stroke="${C.e}" stroke-width="2" fill="none"/>`)}`)}${cg(1,`<rect x="14" y="70" width="330" height="26" rx="4" fill="${C.m}"/>${R(18,i=>`<circle cx="${26+i*18}" cy="83" r="6" fill="${C.e}"/>`)}`)}${cg(2,`<rect x="14" y="101" width="330" height="26" rx="4" fill="${C.m}"/><path stroke="${C.e}" stroke-width="4" d="${R(17,i=>`M${20+i*19} 125l14 -22`)}"/>`)}${cg(3,`<rect x="14" y="132" width="330" height="26" rx="4" fill="${C.m}"/><path stroke="${C.e}" stroke-width="4" d="M16 138H342M16 145H342M16 152H342"/>`)}${cg(4,`<path stroke="${C.e}" stroke-width="5" stroke-linecap="round" d="${R(6,i=>`M${40+i*56} 164V222`)}"/>`)}</svg>`;
+const excr=`<svg viewBox="0 0 360 230" role="img" aria-label="Схема выделительной системы"><path d="M330 0V104M330 132V230" stroke="${C.n}" stroke-width="12"/>${cg(0,`<path d="M70 60L92 40L98 64L126 72L106 90L112 118L86 104L62 120L64 92L38 80L62 72Z" fill="${C.n}" stroke="${C.e}" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="82" r="10" fill="${C.i}"/>`)}${cg(1,`<path d="M108 92C150 104 130 160 168 160S196 118 214 118" fill="none" stroke="${C.e}" stroke-width="10" stroke-linecap="round"/><path d="M108 92C150 104 130 160 168 160S196 118 214 118" fill="none" stroke="#fff" stroke-width="3"/>`)}${cg(2,`<path d="M214 20V214M214 118H318" fill="none" stroke="${C.e}" stroke-width="16" stroke-linecap="round"/><path d="M214 20V214M214 118H318" fill="none" stroke="${C.m}" stroke-width="7"/>`)}${cg(3,`<circle cx="330" cy="118" r="14" fill="#fff" stroke="${C.e}" stroke-width="5"/>`)}<text x="20" y="200" font-size="15">Паренхима</text><text x="320" y="222" text-anchor="end" font-size="15">Покровы</text></svg>`;
+const nerv=`<svg ${vb} role="img" aria-label="Нервная система плоского червя"><path d="${W}" fill="${C.m}" stroke="${C.n}" stroke-width="3"/>${cg(2,comm)}${cg(1,trunk)}${cg(0,gang)}${cg(3,`<circle cx="-9" cy="-120" r="5" fill="${C.i}"/><circle cx="9" cy="-120" r="5" fill="${C.i}"/><path d="M-35 -111L-25 -117M35 -111L25 -117" stroke="${C.i}" stroke-width="5" stroke-linecap="round"/>`)}</svg>`;
+const sys=`<svg ${vb} role="img" aria-label="Системы органов плоского червя">${worm()}${cg(0,gut())}${cg(1,zig(1)+zig(-1))}${cg(2,comm+trunk+gang)}${cg(3,fem+male)}</svg>`;
+
+const S=[
+['Введение','Титул',`<div class="two"><div><h1>Плоские черви</h1><p style="font-size:1.25rem;margin-top:1rem">Тип животных: строение, жизнь и размножение</p><button class="go" data-go="1">Начать</button><p class="mute" style="margin-top:1.2rem;font-size:.92rem">Листайте кнопками, стрелками или свайпом. Слова ${term('с точками','Так выглядят подсказки к терминам')} можно нажимать.</p></div><svg viewBox="-170 -160 340 320" aria-hidden="true"><g class="float"><g transform="rotate(38) scale(1.12)">${worm()}${gut(C.n)}</g></g></svg></div>`],
+['Введение','Содержание',null],
+['Общая характеристика','Фото',`<h2>Так выглядят плоские черви</h2>${photos([['Dendrocoelum_lacteum.jpg','Молочная планария','Ресничные черви','Eduard Solà, CC BY-SA 3.0','50% 60%'],['Pseudoceros_dimidiatus.jpg','Морская планария псевдоцерос','Ресничные черви','Richard Ling, CC BY-SA 2.0'],['Fasciola-hepatica-adults.jpg','Печёночный сосальщик','Сосальщики','Alan R Walker, CC BY-SA 3.0'],['Taenia_saginata_adult_5260_lores.jpg','Бычий цепень','Ленточные черви','CDC, общественное достояние']])}`],
+['Общая характеристика','Три класса',`<h2>Больше половины видов — ресничные черви</h2><div class="two"><div><div class="big">15 000</div><p>${term('видов','На с. 63 учебника указано около 15 000 видов, на с. 61 — около 25 000. Числа по классам дают в сумме 15 000')} в трёх классах</p></div><div class="fig" style="padding:1rem">${bars.map(b=>`<button class="hb" data-tip="${b[2]}"><span>${b[0]}</span><span class="hbw"><i style="width:${b[1]/80}%"></i></span><b>${b[1]}</b></button>`).join('')}<p class="mute" style="font-size:.9rem;margin-top:.5rem">Число видов. Нажмите на полосу, чтобы увидеть долю.</p></div></div>`],
+['Общая характеристика','Среда и образ жизни',`<h2>Одни живут свободно, другие паразитируют</h2>${table(['','Свободноживущие','Паразиты'],[['Классы','Ресничные черви','Сосальщики и ленточные черви'],['Среда обитания','Морские и пресные водоёмы, влажная почва','Организм человека и животных']])}<p style="margin-top:1.2rem">У всех тело сплющено в ${term('спинно-брюшном направлении','То есть от спины к брюху')}. Форма бывает листовидной или лентовидной.</p>`],
+['Общая характеристика','Размеры',`<h2>Самые длинные вырастают до 20–30 метров</h2><div class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="Шкала размеров от 2–3 миллиметров до 20–30 метров"><line x1="30" x2="330" y1="86" y2="86" stroke="${C.m}" stroke-width="12" stroke-linecap="round"/><line x1="48" x2="299" y1="86" y2="86" stroke="#1A56E8" stroke-width="12"/>${['1 мм','1 см','10 см','1 м','10 м','100 м'].map((t,d)=>`<text x="${30+d*60}" y="122" text-anchor="middle" font-size="14">${t}</text><path d="M${30+d*60} 97v8" stroke="${C.i}" stroke-width="1.5"/>`).join('')}${[[48,'Самые мелкие: 2–3 мм'],[299,'Самые длинные: 20–30 м']].map(([x,t])=>`<g data-tip="${t}" tabindex="0" role="button" aria-label="${t}"><circle cx="${x}" cy="86" r="20" fill="transparent"/><circle cx="${x}" cy="86" r="11" fill="#fff" stroke="${C.e}" stroke-width="5"/></g>`).join('')}<text x="20" y="50" font-size="22" font-weight="700">2–3 мм</text><text x="340" y="50" text-anchor="end" font-size="22" font-weight="700">20–30 м</text></svg></div><p style="margin-top:1rem">Каждое деление шкалы в 10 раз больше предыдущего. Нажмите на точки, чтобы увидеть подсказки.</p>`],
+['Общая характеристика','Ароморфозы',`<h2>Восемь ${term('ароморфозов','Ароморфозы здесь — важные новые черты, появившиеся в результате эволюции')} плоских червей</h2>${cards([['Двусторонняя симметрия','Через тело проходит единственная плоскость симметрии. Есть правая и левая половины, головной и хвостовой концы.'],['Мезодерма','Это третий зародышевый листок. Плоские черви — первые трёхслойные животные.'],['Кожно-мускульный мешок','Единая система покровных и мышечных тканей.'],['Передний конец тела','На нём находится комплекс органов чувств.'],['Лестничная нервная система','Её называют также ортогональной.'],['Выделительная система','Появляется впервые, у кишечнополостных её нет. Удаляет из организма жидкие продукты обмена веществ.'],['Половые железы','Появились половые железы со сложным циклом развития.'],['Отделы пищеварительной системы','Передний отдел — рот и глотка, средний — ветви кишечника.']])}`],
+['Строение тела','Двусторонняя симметрия',`<h2>У плоского червя только одна плоскость симметрии</h2><div class="two"><div class="fig"><svg ${vb} id="sym" role="img" aria-label="Червь и плоскость"></svg></div><div><div class="seg" id="symseg"><button>Вдоль тела</button><button>Поперёк тела</button></div><p id="symt" aria-live="polite" style="min-height:4.4em"></p><p><b>Сравните:</b> у кишечнополостных симметрия лучевая, и таких плоскостей несколько.</p></div></div>`],
+['Строение тела','Три слоя и паренхима',`<h2>Тело трёхслойное, а полости тела нет</h2>${pickSlide('cross',cross,[['Эктодерма','Наружный слой.'],['Мезодерма и паренхима','Полости тела нет: промежутки между стенкой тела и органами заполняет паренхима. Она служит опорой, участвует в обмене веществ и регенерации, переносит газы и питательные вещества.'],['Энтодерма','Внутренний слой. На срезе он окружает просвет кишки.'],['Просвет кишки','Это полость кишечника. Полостью тела она не является.']])}`],
+['Строение тела','Кожно-мускульный мешок',`<h2>Стенка тела — это кожа и мышцы вместе</h2>${pickSlide('wall',wall,[['Эпителий','Однослойный. У водных форм имеет реснички.'],['Кольцевые мышцы','Слой гладких мышц. На схеме волокна видны с торца.'],['Косые мышцы','Слой гладких мышц. Волокна идут наискосок.'],['Продольные мышцы','Слой гладких мышц. Волокна идут вдоль тела.'],['Спинно-брюшные мышцы','Есть кроме трёх слоёв мешка. Соединяют спинную и брюшную стороны.']])}<p style="margin-top:.6rem"><b>Движение:</b> сосальщики и ленточные сокращают мышцы, ресничные используют и мышцы, и реснички.</p>`],
+['Системы органов','Обзор систем',`<h2>Четыре системы органов есть, двух нет</h2>${pickSlide('sys',sys,[['Пищеварительная','Рот, глотка и слепо замкнутая кишка. У ленточных червей редуцирована.'],['Выделительная','Система канальцев. Удаляет жидкие продукты обмена.'],['Нервная','Построена по типу лестницы.'],['Половая','У большинства в одном теле есть и мужские, и женские органы.'],['Дыхательная и кровеносная','Отсутствуют. Газообмен идёт через покровы, а газы, питательные вещества и продукты распада переносит паренхима.']],'solo')}`],
+['Системы органов','Пищеварительная система',`<h2>Рот служит и входом, и выходом</h2><div class="two"><div class="fig"><svg ${vb} aria-hidden="true"><path d="${W}" fill="${C.m}" stroke="${C.n}" stroke-width="3"/>${gut()}<circle id="food" class="mv" r="7" fill="#fff" stroke="${C.i}" stroke-width="4"/><g font-size="14"><path d="M4 -52H60M4 36H60M6 49L60 70" stroke="${C.i}" stroke-width="1.5"/><text x="64" y="-47">Кишка</text><text x="64" y="41">Глотка</text><text x="64" y="76">Рот</text></g></svg></div><div><p class="mute" id="dgn"></p><h3 id="dgh"></h3><p id="dgt" aria-live="polite" style="min-height:4.4em"></p><div class="seg" style="margin:0"><button id="dgp">Назад</button><button id="dgx" class="on">Дальше</button></div><p style="margin-top:1.2rem"><b>Ленточные черви</b> из-за паразитизма утратили пищеварительную систему. Они всасывают питательные вещества всей поверхностью тела.</p></div></div>`],
+['Системы органов','Выделительная система',`<h2>Канальцы собирают и выводят жидкие отходы</h2>${pickSlide('excr',excr,[['Звёздчатая клетка','Лежит в паренхиме. В ней начинается каналец.'],['Каналец','Собирает жидкие продукты обмена веществ и впадает в выделительный проток.'],['Проток и канал','Протоки объединяются в 1 или 2 общих канала.'],['Выделительная пора','Через неё жидкость выходит наружу.']])}<p style="margin-top:.6rem">Такая система называется ${term('протонефридиальной','Система канальцев, которые начинаются в паренхиме и открываются наружу порами')}.</p>`],
+['Системы органов','Нервная система',`<h2>Нервная система похожа на лестницу</h2>${pickSlide('nerv',nerv,[['Головной узел','Парный: состоит из двух нервных узлов, или ганглиев.'],['Нервные стволы','Отходят от ганглиев и тянутся вдоль тела.'],['Комиссуры','Поперечные перемычки между стволами. Их число зависит от длины тела.'],['Органы чувств','Осязание, химическое чувство, зрение и равновесие. У паразитов органов зрения и равновесия нет.']])}`],
+['Системы органов','Половая система',`<h2>Большинство плоских червей — ${term('гермафродиты','Двуполые организмы')}</h2><div class="tabs"><div class="seg"><button>Строение</button><button>Размножение и развитие</button></div><div class="pane two"><div class="fig"><svg ${vb} aria-hidden="true"><path d="${W}" fill="#fff" stroke="${C.n}" stroke-width="3"/>${fem}${male}<g font-size="14"><circle cx="-112" cy="-128" r="7" fill="${C.e}"/><text x="-100" y="-123">мужская</text><circle cx="-112" cy="-104" r="7" fill="${C.n}"/><text x="-100" y="-99">женская</text></g></svg></div><div>${table(['','Мужская','Женская'],[['Железы','Семенники','Яичники'],['Протоки','Семяпроводы, семяизвер&shy;гательный канал','Яйцеводы'],['Другие органы','Копулятивный орган','Матка, '+term('желточники','В яйцеклетках мало желтка, поэтому его вырабатывают отдельные органы — желточники')]])}</div></div><div class="pane">${table(['','Свободноживущие','Паразиты'],[['Размножение','Чаще половое. У ресничных встречается '+term('фрагментация','Бесполое размножение: тело делится на части'),'Чаще половое, плодовитость высокая'],['Развитие','Прямое','С метаморфозом'],['Цикл','Без смены хозяев','Сложный, со сменой хозяев'],['Личинки','Нет','Несколько поколений, размножаются '+term('партеногене&shy;тически','Партеногенез — развитие из неоплодотворённой яйцеклетки')]])}</div></div>`],
+['Системы органов','Влияние паразитизма',`<h2>Паразитизм изменил строение червей</h2>${table(['','Свободноживущие','Паразиты'],[['Движение','Реснички и мышцы','Только мышцы'],['Пищеварение','Рот, глотка, ветви кишечника','У ленточных системы нет, пища всасывается через покровы'],['Зрение и равновесие','Есть','Нет'],['Развитие','Прямое','С метаморфозом и сменой хозяев']])}`],
+['Дополнительно','Представители и защита',`<h2>Как черви попадают к человеку</h2><p class="note">Дополнение: этих сведений нет на присланных страницах учебника.</p><div class="tabs"><div class="seg"><button>Представители</button><button>Печёночный сосальщик</button><button>Бычий цепень</button><button>Профилактика</button></div><div class="pane">${table(['','Пример','Где живёт'],[['Ресничные','Молочная планария','Пресные водоёмы'],['Сосальщики','Печёночный сосальщик','Печень скота, иногда человека'],['Ленточные','Бычий цепень','Тонкая кишка человека']])}</div><div class="pane">${steps(['Взрослый червь живёт в печени коровы или овцы.','Яйца с навозом попадают в воду, из них выходят личинки.','Личинки проникают в улитку, малого прудовика, и размножаются в ней.','Новые личинки выходят в воду и покрываются оболочкой на растениях.','Скот или человек заражается через траву или сырую воду.'])}</div><div class="pane">${steps(['Взрослый червь живёт в тонкой кишке человека.','Членики с яйцами выходят с калом и попадают на траву.','Корова съедает яйца вместе с травой.','В её мышцах личинки превращаются в финны — пузырьки с головкой червя.','Человек заражается через плохо прожаренную говядину.'])}</div><div class="pane"><ul class="sum"><li>Мыть руки перед едой</li><li>Тщательно мыть зелень и овощи</li><li>Не пить сырую воду из водоёмов</li><li>Хорошо прожаривать и проваривать мясо</li><li>Покупать мясо, проверенное ветеринаром</li><li>При подозрении на заражение идти к врачу</li></ul></div></div>`],
+['Итог','Выводы и тест',`<div id="sumv"><h2>Шесть характерных черт плоских червей</h2><ul class="sum"><li>Плоское тело</li><li>Трёхслойность</li><li>Отсутствие полости тела</li><li>Двусторонняя симметрия</li><li>Кожно-мускульный мешок</li><li>Развитие пищеварительной, выделительной, нервной и половой систем</li></ul><button class="go" id="qs">Начать тест</button></div><div id="qv" hidden style="max-width:44rem;margin:auto"></div>`]
+];
+const secs=[...new Set(S.map(s=>s[0]))];
+S[1][2]=`<h2>Содержание</h2><nav class="toc">${[[0,1],[2,3],[4,5]].map(c=>`<section>${c.map(n=>secs[n]).map(k=>`<div><h3>${k}</h3>${S.map((s,i)=>s[0]==k&&i!=1?`<button data-go="${i}"><i>${i+1}</i>${s[1]}</button>`:'').join('')}</div>`).join('')}</section>`).join('')}</nav>`;
+$('#deck').innerHTML=S.map((s,i)=>`<section class="slide" aria-label="Слайд ${i+1}: ${s[1]}"><div class="in">${s[2]}</div></section>`).join('');
+
+/* навигация */
+const sl=$$('.slide');let cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));hide();
+ sl.forEach((e,i)=>{e.classList.toggle('on',i==cur);e.classList.toggle('before',i<cur);e.inert=i!=cur});
+ sl[cur].scrollTop=0;$('#prev').disabled=cur==0;$('#next').disabled=cur==S.length-1;
+ $('#num').textContent=`${cur+1} / ${S.length}`;$('.track div').style.width=(cur+1)/S.length*100+'%';
+ $('.track').setAttribute('aria-valuemax',S.length);$('.track').setAttribute('aria-valuenow',cur+1);
+ $('#sec').textContent=cur?S[cur][0]:'';$('#toc').style.visibility=cur==1?'hidden':'visible'}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#toc').onclick=()=>go(1);
+const fs=$('#fs');if(!document.fullscreenEnabled)fs.hidden=true;
+fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+document.onfullscreenchange=()=>fs.textContent=document.fullscreenElement?'Свернуть':'На весь экран';
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key=='Home')go(0);else if(e.key=='End')go(S.length-1);else if(e.key=='Escape')hide();
+ else if((e.key=='Enter'||e.key==' ')&&e.target.matches('g[role=button]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+let t0;const dk=$('#deck');
+dk.addEventListener('touchstart',e=>{t0=e.touches.length==1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+dk.addEventListener('touchend',e=>{if(!t0)return;const c=e.changedTouches[0],x=c.clientX-t0[0],y=c.clientY-t0[1];t0=null;if(Math.abs(x)>55&&Math.abs(x)>1.6*Math.abs(y))go(cur+(x<0?1:-1))},{passive:true});
+
+/* подсказки */
+const tip=$('#tip');let tipEl;
+function hide(){tip.classList.remove('on');tipEl=null}
+function show(el){tipEl=el;tip.textContent=el.dataset.tip;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+ tip.style.top=(r.top-h-10>8?r.top-h-10:r.bottom+10)+'px';tip.classList.add('on')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tip]');t?show(t):hide();
+ const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+if(matchMedia('(hover:hover)').matches)$$('[data-tip]').forEach(t=>{t.onmouseenter=()=>show(t);t.onmouseleave=hide});
+sl.forEach(s=>s.addEventListener('scroll',hide,{passive:true}));addEventListener('resize',hide);
+
+/* карточки и вкладки */
+$$('.card>button').forEach(b=>b.onclick=()=>{const c=b.parentNode,o=!c.classList.contains('open');
+ $$('.card',c.parentNode).forEach(x=>{x.classList.remove('open');x.firstChild.setAttribute('aria-expanded',false)});
+ c.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+const pick=(bs,b)=>bs.forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});
+$$('.tabs').forEach(t=>{const bs=$$('.seg',t)[0].querySelectorAll('button'),ps=$$('.pane',t);
+ bs.forEach((b,i)=>b.onclick=()=>{pick([...bs],b);ps.forEach((p,j)=>p.hidden=i!=j)});bs[0].click()});
+$$('.cs').forEach(c=>{const d=DATA[c.dataset.id],bs=$$('.list button',c);
+ bs.forEach((b,i)=>b.onclick=()=>{pick(bs,b);$$('.cell',c).forEach(g=>g.classList.toggle('hl',+g.dataset.c==i));$('.info',c).innerHTML=`<h3>${d[i][0]}</h3><p>${d[i][1]}</p>`});bs[0].click()});
+
+/* симметрия */
+function sym(n){const cut=n?'<rect x="-120" y="-150" width="240" height="150"/>':'<rect x="-120" y="-150" width="120" height="300"/>';
+ $('#sym').innerHTML=`<defs><clipPath id="hf">${cut}</clipPath></defs><path d="${W}" fill="${C.n}"/><g clip-path="url(#hf)"><path d="${W}" fill="${C.e}"/></g><circle cx="-8" cy="-116" r="4" fill="#fff"/><circle cx="8" cy="-116" r="4" fill="#fff"/><path d="${n?'M-100 0H100':'M0 -149V149'}" stroke="${C.i}" stroke-width="4" stroke-dasharray="${n?'8 7':''}"/>`;
+ $('#symt').textContent=n?'Половины разные: на одной головной конец, на другой хвостовой. Это не плоскость симметрии.':'Половины одинаковые: правая и левая. Это единственная плоскость симметрии.';pick($$('#symseg button'),$$('#symseg button')[n])}
+$$('#symseg button').forEach((b,i)=>b.onclick=()=>sym(i));sym(0);
+/* пищеварение */
+const D=[['Рот','Пища попадает в рот. Вместе с глоткой он образует передний отдел.',[0,48]],['Глотка','Глотка проводит пищу в кишку.',[0,30]],['Ветви кишечника','Это средний отдел. Пищеварение полостное, частично внутриклеточное.',[0,-62]],['Удаление остатков','Кишка замкнута слепо, заднего отдела и анального отверстия нет. Остатки выходят через рот.',[0,48]]];let dg=0;
+function dig(n){dg=n;const[a,b,[x,y]]=D[n];$('#dgn').textContent=`Шаг ${n+1} из ${D.length}`;$('#dgh').textContent=a;$('#dgt').textContent=b;$('#food').style.transform=`translate(${x}px,${y}px)`;$('#dgp').disabled=!n;$('#dgx').textContent=n==D.length-1?'Сначала':'Дальше'}
+$('#dgx').onclick=()=>dig((dg+1)%D.length);$('#dgp').onclick=()=>dig(dg-1);dig(0);
+/* тест */
+const Q=[['Сколько плоскостей симметрии у плоского червя?',['Несколько: симметрия лучевая','Одна: симметрия двусторонняя','Ни одной: тело несимметрично'],1,'Единственная плоскость делит тело на правую и левую половины.'],
+['Чем заполнены промежутки между стенкой тела и органами?',['Мезоглеей','Жидкостью','Паренхимой'],2,'Полости тела у плоских червей нет, промежутки заполняют клетки паренхимы.'],
+['У каких червей пищеварительная система редуцирована?',['У ленточных','У ресничных','У сосальщиков'],0,'Ленточные черви паразитируют и всасывают питательные вещества всей поверхностью тела.'],
+['Какая нервная система у плоских червей?',['Диффузная, в виде сети','Лестничная, или ортогональная','Нервной системы нет'],1,'От парного головного узла отходят стволы, соединённые комиссурами, как лестница.'],
+['Как удаляются непереваренные остатки пищи?',['Через выделительные поры','Через анальное отверстие','Через рот'],2,'Кишка замкнута слепо, анального отверстия нет. Через поры выходят жидкие продукты обмена.']];
+let q=0,sc=0;const qv=$('#qv');
+function ask(){const[t,o,r,x]=Q[q];qv.innerHTML=`<p class="mute">Вопрос ${q+1} из ${Q.length}</p><h2>${t}</h2>${o.map(a=>`<button class="opt">${a}</button>`).join('')}<div aria-live="polite" id="fb"></div>`;sl[S.length-1].scrollTop=0;
+ $$('.opt',qv).forEach((b,i)=>b.onclick=()=>{const ok=i==r;if(ok)sc++;$$('.opt',qv).forEach((z,j)=>{z.disabled=true;if(j==r){z.classList.add('ok');z.textContent='✓ '+z.textContent}else if(j==i){z.classList.add('no');z.textContent='✗ '+z.textContent}});
+ $('#fb').innerHTML=`<p style="margin-top:.8rem"><b>${ok?'Верно.':'Неверно.'}</b> ${x}</p><button class="go" id="qn">${q<Q.length-1?'Следующий вопрос':'Показать результат'}</button>`;$('#qn').onclick=()=>{q++;q<Q.length?ask():res()};$('#qn').scrollIntoView({block:'nearest'})})}
+function res(){qv.innerHTML=`<h2>Ваш результат</h2><div class="big">${sc} из ${Q.length}</div><p style="margin-top:1rem">${sc==5?'Все ответы верные.':sc>=3?'Хороший результат. Повторите темы, где были ошибки.':'Просмотрите слайды ещё раз и попробуйте снова.'}</p><div style="display:flex;flex-wrap:wrap;gap:.6rem"><button class="go" id="qr">Пройти ещё раз</button><button class="go" id="qb">К выводам</button><button class="go" data-go="1">К содержанию</button></div>`;
+ $('#qr').onclick=start;$('#qb').onclick=()=>{qv.hidden=true;$('#sumv').hidden=false}}
+function start(){q=sc=0;$('#sumv').hidden=true;qv.hidden=false;ask()}
+$('#qs').onclick=start;
+$('#home').hidden=!location.hostname.endsWith('github.io');
+if(location.hash=='#test'){go(S.length-1);start()}else go(0);
+</script>
+</body>
+</html>
